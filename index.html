@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'"
+  >
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="مركز الدراسة الشخصي: مؤقت 20/10، أهداف يومية، بنك الأخطاء، إحصائيات ونقاط.">
+
+  <title>مركز الدراسة</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="topbar">
+    <div class="topbar-main">
+      <h1>📚 مركز الدراسة ديالي</h1>
+      <p>نظام: فهم → ملاحظات → اختبار → أخطاء → مراجعة → إتقان</p>
+    </div>
+
+    <div class="header-stats">
+      <div class="mini-stat">
+        <span>🔥</span>
+        <strong id="studySessions">0</strong>
+        <small>حصص</small>
+      </div>
+
+      <div class="mini-stat">
+        <span>🏆</span>
+        <strong id="rewardPoints">0</strong>
+        <small>نقطة</small>
+      </div>
+
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي">
+        🌙
+      </button>
+    </div>
+  </header>
+
+
+  <main class="container">
+
+    <!-- TIMER -->
+    <section class="card timer-card">
+      <h2>⏱️ جلسة التركيز</h2>
+
+      <div id="timerMode" class="timer-mode">
+        وقت الدراسة
+      </div>
+
+      <div id="timerDisplay" class="timer">
+        20:00
+      </div>
+
+      <div class="timer-controls">
+        <button id="startTimer" class="btn primary" type="button">▶ ابدأ</button>
+        <button id="pauseTimer" class="btn secondary" type="button">⏸ إيقاف</button>
+        <button id="resetTimer" class="btn danger" type="button">↺ إعادة</button>
+      </div>
+
+      <div class="timer-settings">
+        <label>
+          دراسة
+          <input type="number" id="studyMinutes" min="1" max="180" value="20">
+          دقيقة
+        </label>
+
+        <label>
+          راحة
+          <input type="number" id="breakMinutes" min="1" max="60" value="10">
+          دقيقة
+        </label>
+
+        <button id="saveTimerSettings" class="btn small" type="button">
+          حفظ الوقت
+        </button>
+      </div>
+
+      <p class="tip">
+        💡 وقت الراحة: تحركي، اشربي الماء، كولي، أو تمشي شوية.
+      </p>
+    </section>
+
+
+    <!-- DAILY GOALS -->
+    <section class="card">
+      <h2>🎯 أهداف اليوم</h2>
+
+      <div class="add-row">
+        <input type="text" id="goalInput" maxlength="120" placeholder="مثال: نكمل درس الوراثة">
+        <button id="addGoal" class="btn primary" type="button">إضافة</button>
+      </div>
+
+      <ul id="goalsList" class="clean-list"></ul>
+    </section>
+
+
+    <!-- SUBJECTS -->
+    <section class="card full-card">
+      <div class="section-title">
+        <h2>📚 المواد والدروس</h2>
+      </div>
+
+      <div class="add-row subject-form">
+        <input type="text" id="subjectInput" maxlength="60" placeholder="اسم المادة">
+        <input type="text" id="lessonInput" maxlength="100" placeholder="اسم الدرس">
+        <button id="addLesson" class="btn primary" type="button">إضافة الدرس</button>
+      </div>
+
+      <div id="lessonsList" class="lessons-grid"></div>
+    </section>
+
+
+    <!-- STUDY METHOD -->
+    <section class="card full-card">
+      <h2>🧠 مراحل الدراسة</h2>
+
+      <div class="study-flow">
+        <div class="flow-item">1️⃣ فهم الدرس</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">2️⃣ تدوين الملاحظات</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">3️⃣ اختبار تجريبي</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">4️⃣ تحليل الأخطاء</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item">5️⃣ مراجعة النواقص</div>
+        <div class="flow-arrow">←</div>
+        <div class="flow-item success-flow">🏆 إتقان</div>
+      </div>
+    </section>
+
+
+    <!-- ERROR BANK -->
+    <section class="card full-card">
+      <h2>❌ بنك الأخطاء</h2>
+
+      <div class="error-form">
+        <input type="text" id="errorSubject" maxlength="60" placeholder="المادة">
+        <textarea id="errorQuestion" maxlength="1000" placeholder="السؤال أو الخطأ الذي وقعت فيه"></textarea>
+        <textarea id="errorReason" maxlength="1000" placeholder="لماذا أخطأت؟ ماذا لم تفهمي؟"></textarea>
+        <textarea id="errorSolution" maxlength="1000" placeholder="الطريقة أو الجواب الصحيح"></textarea>
+        <button id="addError" class="btn danger" type="button">حفظ الخطأ</button>
+      </div>
+
+      <div id="errorsList" class="errors-list"></div>
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section class="card">
+      <h2>📊 التقدم</h2>
+
+      <div class="progress-circle">
+        <div class="circle-content">
+          <strong id="progressPercentage">0%</strong>
+          <span>إنجاز الدروس</span>
+        </div>
+      </div>
+
+      <div class="progress-info">
+        <p>الدروس: <strong id="completedLessons">0</strong> / <strong id="totalLessons">0</strong></p>
+        <p>الأخطاء المسجلة: <strong id="totalErrors">0</strong></p>
+      </div>
+    </section>
+
+
+    <!-- REWARDS -->
+    <section class="card">
+      <h2>🏆 المكافآت</h2>
+
+      <p class="reward-text">
+        بعد المجهود، تستحقي وقت الراحة والترفيه 🎮📱
+      </p>
+
+      <div class="reward-actions">
+        <button class="reward-btn" type="button" data-cost="5">☕ استراحة مميزة - 5 نقاط</button>
+        <button class="reward-btn" type="button" data-cost="15">🎮 وقت ترفيه - 15 نقطة</button>
+        <button class="reward-btn" type="button" data-cost="30">🎉 مكافأة كبيرة - 30 نقطة</button>
+      </div>
+    </section>
+
+
+    <!-- NOTES -->
+    <section class="card full-card">
+      <h2>✍️ ملاحظاتي السريعة</h2>
+
+      <textarea id="quickNotes" maxlength="5000" placeholder="اكتبي هنا أي ملاحظات مهمة..."></textarea>
+
+      <button id="saveNotes" class="btn primary" type="button">💾 حفظ الملاحظات</button>
+    </section>
+
+  </main>
+
+
+  <footer>
+    <p>💻 مركز الدراسة الشخصي | البيانات محفوظة محلياً على هذا المتصفح</p>
+  </footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
